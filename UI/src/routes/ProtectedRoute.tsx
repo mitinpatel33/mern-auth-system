@@ -1,21 +1,34 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 
-// ✅ Define props type
+// ✅ Proper Props Type
 interface ProtectedRouteProps {
     children: ReactNode;
+    role?: "admin" | "user";
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-    // 🔐 Get token (adjust based on your storage)
+const ProtectedRoute = ({ children, role }: ProtectedRouteProps) => {
     const token = localStorage.getItem("accessToken");
 
-    // ⏳ Optional: you can add loading check here if needed
+    // ✅ Safe parse
+    let user: { id?: string; role?: "admin" | "user" } = {};
+    try {
+        user = JSON.parse(localStorage.getItem("user") || "{}");
+    } catch {
+        user = {};
+    }
 
+    // ❌ Not logged in
     if (!token) {
         return <Navigate to="/signin" replace />;
     }
 
+    // ❌ Role not allowed
+    if (role && user.role !== role) {
+        return <Navigate to="/unauthorized" replace />;
+    }
+
+    // ✅ Allowed
     return <>{children}</>;
 };
 

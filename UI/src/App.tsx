@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import SignIn from "./features/auth/SignIn";
 import Signup from "./features/auth/Signup";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
@@ -19,10 +20,8 @@ function App() {
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute>
-              <div className="flex items-center justify-center h-screen text-3xl font-bold">
-                Dashboard 🚀
-              </div>
+            <ProtectedRoute role="admin">
+              <Dashboard />
             </ProtectedRoute>
           }
         />

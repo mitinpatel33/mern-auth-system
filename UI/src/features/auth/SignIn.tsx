@@ -34,6 +34,7 @@ const SignIn: React.FC = () => {
     try {
       const res = await signin(values).unwrap();
       localStorage.setItem("accessToken", res.accessToken);
+      localStorage.setItem("user", JSON.stringify(res.user));
       setStatus({ success: "Login successful 🎉" });
     } catch (error: any) {
       setStatus({ error: error?.data?.message || "Login failed ❌" });
